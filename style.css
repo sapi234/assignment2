@@ -1,0 +1,223 @@
+/* Removed root since I don't know yet what colors I want to use, and I'll just add them into every section later
+I also used color codes instead, since it's easier for me to just choose a color from the palette and adjust it easily based on the color that I want */
+
+body,
+h1,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* The main style for the body, basic colors and fonts, and centered */
+body {
+  font-family: "Arial", sans-serif;
+  background-color: #161b35;
+  color: #ffffff;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Create a container for the main content */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1000px;
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* Header styling; Since it's only the title, I want to make it simple but also interesting & unique, hence the font size and style */
+header {
+  background: #07072f;
+  padding: 10px 0;
+  text-align: center;
+  width: 100%;
+  font-size: 1.5rem;
+  font-family: monospace;
+}
+
+/* I want the sections to be separated, so I used grid */
+main {
+  display: grid;
+  grid-template-columns: 250px 1fr 280px;
+  gap: 30px;
+  padding: 20px 40px 40px;
+}
+
+/* Styling of the sections; all the same to maintain consistency */
+.left-panel,
+.right-panel,
+.player-section {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 25px;
+}
+
+/* I want the "headers" in these sections to be more subtle and not big and white */
+.left-panel h2,
+.right-panel h2 {
+  margin-top: 10px;
+  margin-bottom: 20px;
+  color: #9ca3af;
+  font-size: 15px;
+}
+
+/* The "subheaders" in these sections are more important in a way so I made them white and the same size as the "headers" so it's more visible */
+.left-panel h3,
+.right-panel h3 {
+  color: #e3e3e3;
+  font-size: 15px;
+}
+
+/* The timer should be big enough for the users to utilize */
+#timer {
+  font-size: 50px;
+  margin: 20px 0;
+}
+
+/* The "start session" button should stand out from everything else, so users can utilize this function */
+#timerBtn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(45deg, #5a3ca6, #476ca7);
+  color: white;
+  cursor: pointer;
+}
+
+/* Reset button same as the start session but without background and grey text color so it doesn't take away from the other button */
+#reset {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  background: none;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+/* The main section should take up most of the page, hence the style */
+.image-container {
+  position: relative;
+  border-radius: 25px;
+}
+
+/* The image should also be big, fitting into the container, hence the style */
+img {
+  width: 100%;
+  height: 100%;
+  border-radius: 25px;
+}
+
+/* Progress bar spread throughout the time stamp */
+#progress-bar {
+  flex: 1;
+  margin: 0 10px;
+}
+
+/* Make sure the progress bar stretches within the container also */
+.progress-container {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* Control buttons are at the bottom of the section, centered */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+/* Remove background of icons, make sure the cursor changes to pointer */
+.controls button {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-radius: 20px;
+  padding: 5px;
+  cursor: pointer;
+  width: 40px;
+}
+
+/* The buttons in group 1 are centered */
+.group1{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* The buttons in group 2 are on the right side */
+.group2{
+    position: absolute;
+    right: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* The buttons in group 3 are on the left side */
+.group3 {
+    position: absolute;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* The background of the loop button changes when it's active, indicating that it's on loop */
+#loop.active-loop {
+  background-color: white;
+}
+
+/* Buttons change size when hover to make it more realistic/fun */
+.controls button:hover {
+  transform: scale(0.8);
+}
+
+/* Playlist container; make sure that they're centered and spaced evenly */
+.playlist-item {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 12px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+/* Make sure the images in the playlist are small and fit the container enough */
+.playlist-item img {
+  width: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Background shows when hover to highlight each song when users want to click on it */
+.playlist-item:hover,
+.active-item {
+  background: #200b38; 
+  cursor: pointer;
+}
+
+/* Footer styling */
+footer {
+  color: #9ca3af;
+  text-align: center;
+  padding: 10px 0;
+  width: 100%;
+}

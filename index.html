@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Name of the Website-->
+    <!-- I got inspiration from Spotify, and since my website is for studying, I kind of combined the two words together and create studify. Initially, the name is capitalized, but I realized it doesn't look that good, so with the style and lowercase together, it looks cleaner (I personally like it more). -->
+    <title>studify</title>
+
+    <!-- External CSS file for styling -->
+    <link rel="stylesheet" href="reset.css" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- External Javascript file for functionality-->
+    <script src="script.js" defer></script>
+
+  </head>
+
+  <body>
+
+    <!-- Header Section; only have title, no navigation bar whatsoever to keep it simple and only have one page -->
+    <header>
+      <h1>studify</h1>
+    </header>
+
+    <!-- Main Content Section -->
+     <main>
+        
+        <!-- I want to have a timer on the side since the website's for studying; the timer will be according to the Pomodoro method, with 25 minutes on the clock and the users can take a break and continue again for another session-->
+        <section class="left-panel">
+            <div class="timer-box">
+                <h2>SESSION TIMER</h2>
+                <h3>POMODORO METHOD</h3>
+                <div id="timer">25:00</div>
+                <button id="timerBtn">Start Session</button>
+                <button id="reset">Reset</button>
+            </div>
+        </section>
+
+
+        <!-- Main Container for the entire website layout, placing the content in the middle -->
+        <section class="player-section">
+            <!-- Current song playing will be displayed largely in the middle as the main focus -->
+            <div class="image-container">
+                <img id="cover" src="img/morning.png" alt="Cover" />
+
+                <!-- The audio element where Javascript will handle play, pause, etc -->
+                <audio id="audio" src="sound/morning.mp3"></audio>
+
+                <!-- Progress display, updated in real-time via Javascript -->
+                <div class="progress-container">
+                    <!-- Current time of audio -->
+                    <span id="current-time">0:00</span>
+
+                    <!-- Interactive progress bar -->
+                    <input type="range" id="progress-bar" value="0">
+                    <span id="duration">0:00</span>
+                </div>
+
+                <!-- Control buttons, instructions in Javascript -->
+                <!-- Icons are all from Icons8 https://icons8.com -->
+                <div class="controls">
+
+                    <!-- I decided to add a class and divide the buttons into groups since I want the positions to be different -->
+                    <!-- Group 1 consists of the play/pause, prev, and next buttons in the middle of the container  -->
+                    <div class="group1"> 
+                    <!-- Play previous song -->
+                    <button id="prev">
+                        <img src="https://img.icons8.com/ios-glyphs/30/skip-to-start.png" alt="prev"/>
+                    </button>
+
+                    <!-- Play current song -->
+                    <button id="play">
+                        <img src="https://img.icons8.com/ios-glyphs/30/play--v2.png" alt="Play"/>
+                    </button>
+                    
+                    <!-- Play next song -->
+                    <button id="next">
+                        <img src="https://img.icons8.com/ios-glyphs/30/end.png" alt="Next"/>
+                    </button>
+                    </div>
+
+                    <!-- Group 2 consist of the volume slider and audio button on the right side of the container -->
+                    <div class="group2">
+                    <!-- Mute the audio -->
+                    <button id="mute">
+                        <img src="https://img.icons8.com/ios-glyphs/30/high-volume--v2.png" alt="Mute"/>
+                    </button>
+
+                    <!-- Volume slider, instructions in Javascript -->
+                    <input
+                        type="range"
+                        id="volume" 
+                        min="0"
+                        max="1"
+                        step="0.1"
+                        value=1
+                    />
+                    </div>
+
+                    <!-- Group 3 consists of the loop button on the left side of the container -->
+                    <div class="group3">
+                        <button id="loop">
+                            <img src="https://img.icons8.com/ios-glyphs/30/repeat.png" alt="Loop" />
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- On the right side, the list of songs will be displayed in order -->
+        <!-- Got the songs from https://pixabay.com/music/search/study%20music/?mood=relaxing&mood=peaceful&mood=chill&mood=dreamy&mood=laid+back&duration=30-120; all of the songs are by folk_acoustic in Pixabay https://pixabay.com/users/folk_acoustic-25300778/ -->
+         <!-- Got the pictures for the covers from https://www.pexels.com/search/forest/ -->
+        <section class="right-panel">
+            <h2>UP NEXT</h2>
+
+            <div class="playlist-item active-item" id="song1">
+                <img src="img/morning.png" alt="Song 1">
+                <div>
+                    <h3>morning</h3>
+                    <p>1:43</p>
+                </div>
+            </div> 
+
+            <div class="playlist-item" id="song2">
+                <img src="img/forest.png" alt="Song 2">
+                <div>
+                    <h3>forest</h3>
+                    <p>1:38</p>
+                </div>
+            </div>
+
+            <div class="playlist-item" id="song3">
+                <img src="img/grass.png" alt="Song 3">
+                <div>
+                    <h3>grass</h3>
+                    <p>2:00</p>
+                </div>
+            </div>
+
+            <div class="playlist-item" id="song4">
+                <img src="img/oak.png" alt="Song 4">
+                <div>
+                    <h3>oak</h3>
+                    <p>1:57</p>
+                </div>
+            </div>
+        </section>
+
+     </main>
+    
+    <!-- Footer Section -->
+    <footer>
+      <p>&copy; 2026 Media Player Website. All rights reserved.</p>
+    </footer>
+
+  </body>
+</html>
+
+
+
+<!-- I want my website to serve as a music player for studying, so I removed most parts from the original code to adjust it according to my needs. 
+I also wanted the website to focus solely on the purpose of studying, so the features are minimal and functional based on the users’ needs. 
+The colors are also intentional; the background being a dark blue color, and the pictures are mainly bright green to give a sense of calmness yet also boost the users’ energy to help with studying.  -->
